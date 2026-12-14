@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=KERMINAL
+Comment=Una terminal con tu lista de comandos al lado
+Exec=kerminal
+Icon=kerminal
+Terminal=false
+Categories=Utility;
+StartupWMClass=Kerminal
