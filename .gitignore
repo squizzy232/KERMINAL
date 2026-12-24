@@ -21,3 +21,4 @@ dist/
 *.pem
 *.key
 .venv-build/
+perfil-ia/

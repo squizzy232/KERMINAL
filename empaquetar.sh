@@ -8,14 +8,15 @@ trabajo=$(mktemp -d)
 trap 'rm -rf -- "$trabajo"' EXIT
 export PYINSTALLER_CONFIG_DIR="$trabajo/cache"
 mkdir -p "$trabajo/fuentes/KERMINAL"
-cp kerminal.py kerminal.desktop Logo.png README.md .gitignore requirements.txt requirements-build.txt empaquetar.sh "$trabajo/fuentes/KERMINAL/"
+cp kerminal.py ia.py kerminal.desktop Logo.png README.md .gitignore requirements.txt requirements-ia.txt requirements-build.txt empaquetar.sh "$trabajo/fuentes/KERMINAL/"
 cd "$trabajo"
 tar --owner=0 --group=0 --numeric-owner -czf "$destino/KERMINAL-fuentes.tar.gz" -C fuentes KERMINAL
 python3 -m PyInstaller --onefile --name kerminal --noupx --log-level WARN \
     --add-data "$trabajo/fuentes/KERMINAL/Logo.png:." \
-    --add-data "$trabajo/fuentes/KERMINAL/kerminal.desktop:." fuentes/KERMINAL/kerminal.py
+    --add-data "$trabajo/fuentes/KERMINAL/kerminal.desktop:." \
+    --add-data "$trabajo/fuentes/KERMINAL/ia.py:." fuentes/KERMINAL/kerminal.py
 mkdir -p KERMINAL/licencias
-cp dist/kerminal fuentes/KERMINAL/kerminal.desktop fuentes/KERMINAL/README.md KERMINAL/
+cp dist/kerminal fuentes/KERMINAL/kerminal.desktop fuentes/KERMINAL/README.md fuentes/KERMINAL/requirements-ia.txt KERMINAL/
 cp fuentes/KERMINAL/Logo.png KERMINAL/kerminal.png
 cat > KERMINAL/instalar-acceso.sh <<'SH'
 #!/bin/sh
@@ -48,7 +49,7 @@ for paquete in ("pyte", "wcwidth", "pyinstaller"):
 portable = Path("portable")
 portable.mkdir()
 shutil.copyfile("fuentes/KERMINAL/kerminal.py", portable / "__main__.py")
-for nombre in ("Logo.png", "kerminal.desktop"):
+for nombre in ("Logo.png", "kerminal.desktop", "ia.py"):
     shutil.copyfile(Path("fuentes/KERMINAL") / nombre, portable / nombre)
 for paquete in ("pyte", "wcwidth"):
     dist = distribution(paquete)

@@ -4,11 +4,13 @@
 
 # KERMINAL
 
-Una terminal con tu lista de comandos al lado. Guárdalos una vez y ejecútalos con un clic.
+Una terminal con tu lista de comandos al lado y una ventana emergente con la IA que mas te guste para consultar dudas.
 
 ![KERMINAL](KERMINAL.png)
 
 ![Edición](EDICION.png)
+
+![Panel de IA](IA.png)
 
 ## Requisitos
 
@@ -25,9 +27,15 @@ python3 -m venv .venv
 python3 kerminal.py
 ```
 
+Para el panel de IA (opcional, unos 550 MB):
+
+```sh
+.venv/bin/pip install -r requirements-ia.txt
+```
+
 La primera vez te preguntará si quieres añadirlo al menú de aplicaciones.
 
-Tus comandos se guardan en `comandos.db` y tus ajustes en `ajustes.json`, los dos junto al programa.
+Tus comandos se guardan en `comandos.db` y tus ajustes en `ajustes.json`, los dos junto al programa. Las sesiones de las IA, en `perfil-ia/`: no compartas esa carpeta.
 
 ## Funciones
 
@@ -35,7 +43,7 @@ Tus comandos se guardan en `comandos.db` y tus ajustes en `ajustes.json`, los do
 - **Lista de comandos:** guarda desde una línea hasta scripts de varios pasos y ejecútalos con **▶**.
 - **Editar y ordenar:** desde el menú **⋯** puedes editar, reordenar o borrar tus comandos.
 - **Parar:** el botón **■** manda Ctrl+C al comando en marcha.
-- **Terminal externa:** si la integrada está ocupada, ejecuta el comando en otra ventana.
+- **IA:** el botón **IA** abre ChatGPT, Claude o Gemini, con tu cuenta, en una ventana pegada a la derecha.
 - **Modo superusuario:** abre una sesión con `sudo -s`. Para volver, pulsa **Salir de superusuario** o escribe `exit`.
 
 ## Compilar (opcional)
