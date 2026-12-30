@@ -3,7 +3,7 @@ líneas de barrido (scanlines) solo dentro de él.
 
 Cada fila es un título y cada columna, las líneas un píxel más abajo: al pasarlas seguidas,
 bajan. Solo hace falta para cambiarlos (necesita Pillow). Uso: python generar_titulos.py
-Lo que escribe al acabar es lo que va en TITULOS, en kerminal.py.
+Lo que escribe al acabar es lo que va en TITULOS, en modulos/widgets.py.
 """
 from pathlib import Path
 

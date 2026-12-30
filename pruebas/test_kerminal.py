@@ -18,7 +18,8 @@ from unittest import mock
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import kerminal as k  # noqa: E402
+from modulos import sesion as k  # noqa: E402
+from modulos.datos import Base  # noqa: E402
 import uso  # noqa: E402
 
 
@@ -36,7 +37,7 @@ class ConCarpeta(unittest.TestCase):
 class PruebaBase(ConCarpeta):
     def setUp(self):
         super().setUp()
-        self.base = k.Base(self.carpeta / "datos" / "comandos.db")
+        self.base = Base(self.carpeta / "datos" / "comandos.db")
         self.addCleanup(self.base.cerrar)
 
     def nombres(self):
@@ -57,7 +58,7 @@ class PruebaBase(ConCarpeta):
 
     def test_sigue_ahi_al_volver_a_abrirla(self):
         self.base.nuevo("a", "echo a")
-        otra = k.Base(self.carpeta / "datos" / "comandos.db")
+        otra = Base(self.carpeta / "datos" / "comandos.db")
         self.addCleanup(otra.cerrar)
         self.assertEqual([c["nombre"] for c in otra.lista()], ["a"])
 

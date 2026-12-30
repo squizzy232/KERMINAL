@@ -6,7 +6,7 @@ llamas_abajo.png: las altas, las del borde de abajo de la ventana.
 Cada fila es un fotograma; a la izquierda, normal, y a la derecha, en blanco (el fogonazo). Se
 desvanecen hacia arriba. Solo hace falta para cambiarlas (necesita Pillow).
 Uso: python generar_llamas.py LLAMAS.gif
-Lo que escribe al acabar es lo que va en las clases Fuego y FuegoAbajo, en kerminal.py.
+Lo que escribe al acabar es lo que va en las clases Fuego y FuegoAbajo, en modulos/fondo.py.
 """
 import sys
 from pathlib import Path

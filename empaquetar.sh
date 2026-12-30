@@ -8,7 +8,7 @@ trabajo=$(mktemp -d)
 trap 'rm -rf -- "$trabajo"' EXIT
 export PYINSTALLER_CONFIG_DIR="$trabajo/cache"
 mkdir -p "$trabajo/fuentes/KERMINAL"
-cp -r kerminal.py uso.py ia.py kerminal.desktop Logo.png titulos.png llamas.png llamas_abajo.png generar_titulos.py generar_llamas.py fuentes pruebas LICENSE README.md .gitignore requirements.txt requirements-ia.txt requirements-build.txt empaquetar.sh "$trabajo/fuentes/KERMINAL/"
+cp -r kerminal.py modulos uso.py ia.py kerminal.desktop Logo.png titulos.png llamas.png llamas_abajo.png generar_titulos.py generar_llamas.py fuentes pruebas LICENSE README.md .gitignore requirements.txt requirements-ia.txt requirements-build.txt empaquetar.sh "$trabajo/fuentes/KERMINAL/"
 cd "$trabajo"
 tar --owner=0 --group=0 --numeric-owner -czf "$destino/KERMINAL-fuentes.tar.gz" -C fuentes KERMINAL
 python3 -m PyInstaller --onefile --name kerminal --noupx --log-level WARN \
@@ -54,6 +54,7 @@ portable = Path("portable")
 portable.mkdir()
 shutil.copyfile("fuentes/KERMINAL/kerminal.py", portable / "__main__.py")
 shutil.copyfile("fuentes/KERMINAL/uso.py", portable / "uso.py")
+shutil.copytree("fuentes/KERMINAL/modulos", portable / "modulos", ignore=shutil.ignore_patterns("__pycache__"))
 for nombre in ("Logo.png", "titulos.png", "llamas.png", "llamas_abajo.png", "kerminal.desktop", "ia.py"):
     shutil.copyfile(Path("fuentes/KERMINAL") / nombre, portable / nombre)
 shutil.copyfile("fuentes/KERMINAL/LICENSE", portable / "LICENSE")
