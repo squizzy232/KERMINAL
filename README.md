@@ -6,11 +6,11 @@
 
 Una terminal con tu lista de comandos al lado y una ventana emergente con la IA que mas te guste para consultar dudas.
 
-![KERMINAL](KERMINAL.png)
+![KERMINAL](KERMINAL.gif)
 
 ![Edición](EDICION.png)
 
-![Panel de IA](IA.png)
+![Panel de IA](IA.gif)
 
 ## Requisitos
 
@@ -18,6 +18,16 @@ Una terminal con tu lista de comandos al lado y una ventana emergente con la IA 
 - Python 3 con Tkinter (en Debian/Ubuntu: `sudo apt install python3-tk`)
 
 ## Cómo usarlo
+
+**Lo más rápido:** descarga [KERMINAL.pyz](https://github.com/squizzy232/KERMINAL/releases/latest/download/KERMINAL.pyz), ponlo en una carpeta propia (ahí guarda tus datos) y ábrelo:
+
+```sh
+python3 KERMINAL.pyz
+```
+
+En distribuciones muy recientes (glibc 2.44 o posterior) también vale el [ejecutable](https://github.com/squizzy232/KERMINAL/releases/latest/download/KERMINAL-Linux-x86_64.tar.gz), que no necesita Python.
+
+**Desde el código:**
 
 ```sh
 git clone https://github.com/squizzy232/KERMINAL.git
@@ -51,7 +61,7 @@ Tus comandos se guardan en `comandos.db` y tus ajustes en `ajustes.json`, los do
 
 Si abres [Claude Code](https://code.claude.com) en la terminal, KERMINAL lo detecta y añade:
 
-![Claude Code en KERMINAL](CLAUDE.png)
+![Claude Code en KERMINAL](CLAUDE.gif)
 
 - **Barras de uso:** arriba, cuánto llevas gastado de la sesión y de la semana, y cuánto falta para que se renueven.
 - **Botón 💬:** abajo a la izquierda, abre tus conversaciones anteriores (`/resume`) sin perder lo que tengas a medio escribir.
